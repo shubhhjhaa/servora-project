@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src", // jo mera ts k code h woh kis folder mein rhega
+    "outDir": "./dist",  // output
+
+  
+    "module": "commonjs",
+    "target": "es6",
+    
+    // For nodejs:
+    // "lib": ["esnext"],
+    // "types": ["node"],
+    // and npm install -D @types/node
+
+  
+    "strict": true,
+    "esModuleInterop": true
+  }
+}
