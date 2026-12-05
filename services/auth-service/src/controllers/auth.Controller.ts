@@ -2,6 +2,7 @@ import express , {Request ,Response} from "express";
 import User, { IUser } from "../models/user.model";
 import { AppError } from "../utils/appError";
 import { log } from "console";
+import { registerUser } from "../services/auth.service";
 AppError
 
 async function signUp(req:Request,res:Response){
@@ -21,22 +22,17 @@ async function signUp(req:Request,res:Response){
     throw new AppError(422,"Password should have minimum 8 digits");
    }
 
-   const alreadyExisting = await User.findOne(email);
-
-   if(alreadyExisting){
-    return res.status(400).json({
-     message:"User already exists"
-
-         })
+  // service call krna h
+  const newOtp = await registerUser({fullName,email,password,Mobile_number,role})
 
 }
-  }
+  
   catch(error:any){
-
-       console.log(error);
-    res.status(error.statusCode || 500) 
-    
+   console.log(error);
+    res.status(error.statusCode || 500).json({
+    success: false,
+    message:error.message || "Internal server error "
+  })
   }
-
 
 }
