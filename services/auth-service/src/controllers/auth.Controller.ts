@@ -3,9 +3,10 @@ import User, { IUser } from "../models/user.model";
 import { AppError } from "../utils/appError";
 import { log } from "console";
 import { registerUser } from "../services/auth.service";
+import { apiResponse } from "../types/apiResponse.types";
 AppError
 
-async function signUp(req:Request,res:Response){
+export async function signUp(req:Request,res:Response){
   try{
    const {fullName,email,password,Mobile_number,role} = req.body;
 
@@ -24,6 +25,14 @@ async function signUp(req:Request,res:Response){
 
   // service call krna h
   const newOtp = await registerUser({fullName,email,password,Mobile_number,role})
+   // register user naaam k function tmhe ek otp dega 
+
+   res.status(201).json({
+   success:true,
+   message:"otp send successfully",
+   data:newOtp
+   }as apiResponse<typeof newOtp>)
+
 
 }
   

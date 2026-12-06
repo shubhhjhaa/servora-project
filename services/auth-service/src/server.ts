@@ -1,12 +1,15 @@
-import { log } from "node:console";
+import dotenv from "dotenv";
+dotenv.config();
+
 import app from "./app";
 import config from "./config/config";
 import connectDB from "./config/db";
 
-connectDB();
+async function startServer() {
+    await connectDB();
+    app.listen(config.PORT, () => {
+        console.log(`Auth service is running on port ${config.PORT}`);
+    });
+}
 
-
-app.listen(config.PORT,()=>{
-    console.log("Server is running");
-    
-}) 
+void startServer();
