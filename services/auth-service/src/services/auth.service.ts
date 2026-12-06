@@ -11,7 +11,7 @@ interface IUserData {
    role:"User" | "Worker" | "Admin"
 }
 
-export async function registerUser(data:IUserData){
+export async function sendEmailService(data:IUserData){
    
     const {fullName, email,Mobile_number,password,role } = data;
 

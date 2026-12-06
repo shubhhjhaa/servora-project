@@ -2,11 +2,11 @@ import express , {Request ,Response} from "express";
 import User, { IUser } from "../models/user.model";
 import { AppError } from "../utils/appError";
 import { log } from "console";
-import { registerUser } from "../services/auth.service";
+import { sendEmailService } from "../services/auth.service"; // bczz service ko neeche call krenge 
 import { apiResponse } from "../types/apiResponse.types";
 AppError
 
-export async function signUp(req:Request,res:Response){
+export async function sendEmailController(req:Request,res:Response){
   try{
    const {fullName,email,password,Mobile_number,role} = req.body;
 
@@ -24,7 +24,7 @@ export async function signUp(req:Request,res:Response){
    }
 
   // service call krna h
-  const newOtp = await registerUser({fullName,email,password,Mobile_number,role})
+  const newOtp = await sendEmailService({fullName,email,password,Mobile_number,role})
    // register user naaam k function tmhe ek otp dega 
 
    res.status(201).json({
