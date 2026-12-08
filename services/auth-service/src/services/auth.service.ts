@@ -1,6 +1,6 @@
 import axios from "axios";
 import { Otp } from "../models/otp.model";
-import User from "../models/user.model"
+import User from "../models/user.model";
 import { AppError } from "../utils/appError";
 import otp from "otp-generator"
 Otp
