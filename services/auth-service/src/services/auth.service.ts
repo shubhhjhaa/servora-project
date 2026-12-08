@@ -9,7 +9,7 @@ interface IUserData {
    email:String,
    Mobile_number:Number,
    password:String,
-   role:"User" | "Worker" | "Admin"
+   role:"User" | "Worker" | "Admin";
 }
 
 export async function sendEmailService(data:IUserData){
