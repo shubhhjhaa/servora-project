@@ -23,4 +23,4 @@ const otpSchema = new mongoose.Schema<Iotp>({
     }
 })
 
-export const Otp = mongoose.model<Iotp>("otp",otpSchema);
+export const OtpModel = mongoose.model<Iotp>("otp",otpSchema);
