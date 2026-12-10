@@ -42,6 +42,7 @@ export async function registerUser(data:ISignupData){
     const newUser = await User.create({
            fullName:fullName,
            email:email,
+           Mobile_number:Mobile_number,
            role:role,
            password: hashedPassword
     })
@@ -51,7 +52,7 @@ export async function registerUser(data:ISignupData){
         userId: newUser._id
     }
 
-    const token = await jwt.sign(payload,process.env.SECRET!,
+    const token = await jwt.sign(payload,process.env.JWT_SECRET!,
         {expiresIn:"15m"})
 
     const userObj : any= newUser.toObject();
